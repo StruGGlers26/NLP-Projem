@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Paylaşım hakkı olmayan / yeniden üretilebilen veri
+# DergiPark derlemi: python src/veri_indir.py ile indirilir
+data/tr/raw/
+# makale PDF'leri yayıncılarına ait; listesi data/pdf_listesi.md
+data/pdf_test/
+data/pdf_test2/
+data/pdf_yeni/
+# python src/tr_silver.py ile üretilir
+data/tr/silver_train.jsonl
+# gömme önbellekleri, run_keywords.py yeniden üretir
+data/tr/*onbellek*.pkl
+
+# Yerel yedekler ve ayarlar
+yedek_*/
+.claude/
+results/*.log

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makaledeki Anahtar Terimleri Bulma</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1d2330; --muted: #677084; --line: #e3e6ec; --accent: #2f5bea;
+    --mat: #2f6fd6; --mat-bg: #e3edfc; --pro: #1f9d63; --pro-bg: #dff4ea; --tsk: #c77a0a; --tsk-bg: #fcefd8;
+    --oth: #5b6475; --oth-bg: #eceef2; --ok: #1f9d63; --bad: #b42318; --kw-bg: #fff1b8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; }
+  .sub { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
+  nav { display: flex; gap: 4px; align-self: flex-end; }
+  nav button { border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+  nav button.on { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+  main { padding: 20px 0 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  input[type=text], textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; color: inherit; }
+  textarea { min-height: 150px; resize: vertical; margin-top: 8px; }
+  input:focus, textarea:focus { outline: 2px solid #c9d6fb; border-color: var(--accent); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .btn { border: 1px solid var(--line); background: var(--card); padding: 8px 14px; border-radius: 8px; font: inherit; cursor: pointer; }
+  .btn:hover { background: #f0f2f6; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .btn.primary:hover { background: #2549c4; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--card); padding: 8px 12px; font: inherit; cursor: pointer; color: var(--muted); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: #eef2fd; color: var(--accent); font-weight: 600; }
+  .ml { margin-left: auto; }
+  .muted { color: var(--muted); font-size: 13px; }
+  h2 { font-size: 15px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tag { font-size: 12px; background: #eef0f4; color: var(--muted); border-radius: 6px; padding: 2px 8px; font-weight: 500; }
+  .err { color: var(--bad); }
+  /* anahtar kelimeler */
+  .kwgrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+  .kwlist { list-style: none; margin: 0; padding: 0; }
+  .kwlist li { display: grid; grid-template-columns: 18px 22px 1fr 90px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f2f5; cursor: default; }
+  .kwlist li:hover { background: #fafbfd; }
+  .kwlist.author li { grid-template-columns: none; }
+  .kwlist input { margin: 0; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+  .whybtn { border: 0; background: none; padding: 0 4px; margin-left: 6px; font: inherit; font-size: 12px; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .why { grid-column: 3 / -1; margin: 0 0 4px; padding: 8px 12px; background: #f6f8fc; border-radius: 8px; font-size: 13.5px; }
+  .why ul { margin: 0; padding-left: 18px; } .why li { display: list-item; border: 0; padding: 1px 0; } .why li:hover { background: none; }
+  .why .top { font-size: 11px; font-weight: 600; color: var(--accent); background: #e6edfd; border-radius: 4px; padding: 0 6px; margin-left: 6px; white-space: nowrap; }
+  mark.term.one { background: #e8e6fb; }
+  .kpick { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
+  .kpick .seg button { padding: 4px 12px; font-size: 14px; }
+  .rank { color: var(--muted); font-size: 13px; text-align: right; }
+  .kw { font-weight: 600; }
+  .t { font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+  .badge { font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--accent); opacity: .8; }
+  .pro { color: var(--pro); background: var(--pro-bg); } .tsk { color: var(--tsk); background: var(--tsk-bg); }
+  .mat { color: var(--mat); background: var(--mat-bg); } .oth { color: var(--oth); background: var(--oth-bg); }
+  .author li { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #f0f2f5; }
+  .author .ic { width: 18px; font-weight: 700; }
+  .author .ok { color: var(--ok); } .author .no { color: var(--bad); } .author .na { color: var(--muted); }
+  .author .part { color: #b7791f; }
+  .summary { font-size: 14px; margin: 10px 0 0; padding: 10px 12px; background: #f6f8fc; border-radius: 8px; }
+  .text { line-height: 1.95; white-space: pre-wrap; }
+  .text .ttl { font-weight: 700; display: block; margin-bottom: 6px; }
+  mark.k { background: var(--kw-bg); border-radius: 4px; padding: 1px 2px; color: inherit; }
+  mark.k sup { font-size: 10px; color: #9a7b00; font-weight: 700; margin-left: 1px; }
+  mark.hl, mark.k.hl { box-shadow: 0 0 0 2px var(--ink); }
+  /* terim işaretleme */
+  details > summary { cursor: pointer; font-weight: 600; font-size: 15px; list-style: none; }
+  details > summary::before { content: "▸ "; color: var(--muted); }
+  details[open] > summary::before { content: "▾ "; }
+  mark.term { border-radius: 4px; padding: 1px 3px; color: inherit; }
+  mark.term small { font-size: 10px; font-weight: 700; margin-left: 3px; }
+  mark.term.mat { background: var(--mat-bg); } mark.term.mat small { color: var(--mat); }
+  mark.term.pro { background: var(--pro-bg); } mark.term.pro small { color: var(--pro); }
+  mark.term.tsk { background: var(--tsk-bg); } mark.term.tsk small { color: var(--tsk); }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .sub-card { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  tr.best td { font-weight: 700; }
+  .rbar { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .drop { display: block; border: 2px dashed var(--line); border-radius: 10px; padding: 26px; text-align: center; cursor: pointer; background: #fafbfd; }
+  .drop.over { border-color: var(--accent); background: #eef2fd; }
+  .drop u { color: var(--accent); }
+  .secs { display: inline-flex; gap: 4px; margin-left: 6px; flex-wrap: wrap; }
+  .sec { font-size: 10.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--muted); }
+  .sec.abs { border-color: #c9d6fb; color: var(--accent); }
+  .meta { display: grid; grid-template-columns: 160px 1fr; gap: 6px 14px; font-size: 14px; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; }
+  .warn { color: #9a6700; }
+  .text h3 { font-size: 14px; margin: 16px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  @media (max-width: 760px) { .kwgrid { grid-template-columns: 1fr; } .ml { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Makaledeki Anahtar Terimleri Bulma</h1>
+      <div class="sub">Türkçe bilimsel makalelerde anahtar kelime çıkarma ve Süreç / Görev / Malzeme terimleri · Nuri ERDİN — 222923004</div>
+    </div>
+    <nav>
+      <button class="on" data-tab="analyze">Analiz</button>
+      <button data-tab="results">Test sonuçları</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="tab-analyze">
+    <div class="card">
+      <div class="row" style="margin-top:0; margin-bottom:12px">
+        <div class="seg" id="modeseg"><button data-m="abstract" class="on">Başlık + özet</button><button data-m="article">Tam makale (PDF)</button></div>
+      </div>
+      <div id="mode-abstract">
+        <input type="text" id="title" placeholder="Makale başlığı (isteğe bağlı — başarıyı artırır)">
+        <textarea id="input" placeholder="Türkçe makale özetini buraya yapıştırın…"></textarea>
+        <div class="row">
+          <button class="btn primary" id="run">Anahtar kelimeleri bul</button>
+          <button class="btn" id="example">Örnek makale</button>
+          <button class="btn" id="clear">Temizle</button>
+          <span class="muted" id="undo" role="status" hidden>Metninizin yerine örnek makale geldi. <button class="whybtn" id="undobtn">Geri al</button></span>
+        </div>
+      </div>
+      <div id="mode-article" hidden>
+        <label class="drop" id="drop">
+          <input type="file" id="pdf" accept="application/pdf,.pdf" hidden>
+          <b>PDF dosyasını buraya sürükleyin</b> ya da <u>dosya seçin</u>
+          <div class="muted" id="pdfname">Türkçe bilimsel makale (en fazla 30 MB). Metin içeren PDF olmalı; taranmış PDF okunamaz.</div>
+        </label>
+        <details style="margin-top:10px"><summary class="muted" style="font-weight:500; font-size:14px">… ya da makalenin tam metnini yapıştırın</summary>
+          <textarea id="fulltext" placeholder="Makalenin tamamı (başlık, öz, anahtar kelimeler, bölümler, kaynakça) — ayıklama otomatik yapılır"></textarea>
+          <div class="row"><button class="btn primary" id="runtext">Metni analiz et</button></div>
+        </details>
+        <div class="row"><button class="btn" id="clearArticle">Temizle</button></div>
+      </div>
+      <div class="row muted" id="info"></div>
+    </div>
+    <div id="output"></div>
+  </section>
+
+  <section id="tab-results" hidden>
+    <div class="card">
+      <h2>Anahtar kelime çıkarma <span class="tag" id="kwInfo"></span></h2>
+      <div id="kwTable" class="muted">Yükleniyor…</div>
+      <p class="note" id="kwNote"></p>
+    </div>
+    <div class="card">
+      <h2>Terim işaretleme (Süreç / Görev / Malzeme) <span class="tag" id="termInfo"></span></h2>
+      <div id="termTable" class="muted">Yükleniyor…</div>
+      <p class="note">Sınır F1: terimin başlangıç–bitişi birebir doğru mu. Tür F1: sınır ve tür birlikte doğru mu.
+        Kısmi örtüşme: tahmin altın terimle en az bir token paylaşıyorsa doğru sayılır.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const TYPES = ["Süreç", "Görev", "Malzeme"];
+const SHORT = { "Süreç": "S", "Görev": "G", "Malzeme": "M" };
+const CLS = { "Süreç": "pro", "Görev": "tsk", "Malzeme": "mat", "Diğer": "oth" };
+let models = [], termMode = "hybrid", K = 10, example = null;
+const KMAX = 15;   // hep 15 öneri istenir, ekranda ilk K tanesi gösterilir: 5/10/15 değişince yeniden analiz gerekmez
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  $("#tab-analyze").hidden = b.dataset.tab !== "analyze";
+  $("#tab-results").hidden = b.dataset.tab !== "results";
+  if (b.dataset.tab === "results") loadResults();
+});
+// Her modun sonucu ayrı saklanır; mod değişince silinmez. status: "işleniyor" ya da hata kutusu.
+// req: istek numarası — yalnız en son isteğin yanıtı kullanılır, geç gelen eski yanıt atılır.
+const newState = (req = 0) => ({ data: null, status: "", req, picks: {}, why: new Set(), textOpen: false });
+const S = { abstract: newState(), article: newState() };
+let mode = "abstract";
+const cur = () => S[mode];
+function begin(m, status) { S[m] = { ...newState(S[m].req + 1), status }; if (m === mode) render(); return S[m].req; }
+function finish(m, req, data, status = "") {
+  if (S[m].req !== req) return false;          // bu arada yeni istek başladı ya da temizlendi
+  S[m].data = data; S[m].status = status; if (m === mode) render(); return true;
+}
+$("#modeseg").querySelectorAll("button").forEach((b) => b.onclick = () => {
+  mode = b.dataset.m;
+  $("#modeseg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  $("#mode-abstract").hidden = mode !== "abstract";
+  $("#mode-article").hidden = mode !== "article";
+  render();
+});
+
+// ---------- tam makale
+async function runArticle(src) {
+  const req = begin("article", `<div class="card muted">${src.pdf ? `“${esc(src.pdf.name)}” okunuyor ve analiz ediliyor…` : "Metin analiz ediliyor…"}</div>`);
+  try {
+    const r = src.pdf
+      ? await fetch(`/api/article?k=${KMAX}`, { method: "POST", headers: { "Content-Type": "application/pdf" }, body: src.pdf })
+      : await fetch(`/api/article?k=${KMAX}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: src.text }) });
+    const data = await r.json();
+    if (data.error) throw new Error(data.error);
+    finish("article", req, data);
+  } catch (e) { finish("article", req, null, `<div class="card err">Hata: ${esc(e.message)}</div>`); }
+}
+const drop = $("#drop");
+const takeFile = (f) => {
+  if (!f) return;
+  if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") { $("#pdfname").textContent = "Lütfen bir PDF dosyası seçin."; return; }
+  $("#pdfname").textContent = `${f.name} · ${(f.size / 1048576).toFixed(1)} MB`;
+  runArticle({ pdf: f });
+  $("#pdf").value = "";   // aynı PDF yeniden seçilebilsin
+};
+$("#pdf").onchange = (e) => takeFile(e.target.files[0]);
+["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => takeFile(e.dataTransfer.files[0]));
+$("#runtext").onclick = () => { const t = $("#fulltext").value; if (t.trim()) runArticle({ text: t }); };
+$("#clearArticle").onclick = () => {
+  $("#fulltext").value = ""; $("#pdf").value = "";
+  $("#pdfname").textContent = "Türkçe bilimsel makale (en fazla 30 MB). Metin içeren PDF olmalı; taranmış PDF okunamaz.";
+  begin("article", "");
+};
+
+async function init() {
+  const r = await fetch("/api/models").then((r) => r.json());
+  models = r.models;
+  const extra = { ready: "ek öneriler: Türkçe bilimsel gömme modeli", off: "ek öneriler kapalı", failed: "ek öneri modeli yüklenemedi (internet gerekli); ana liste etkilenmez",
+    loading: "ek öneriler arkada hazırlanıyor (ilk açılışta yaklaşık 1 GB iner), uygulamayı şimdiden kullanabilirsiniz" };
+  if (r.embeddings_state === "loading") setTimeout(() => init().catch(() => {}), 3000);
+  $("#info").textContent = r.keywords
+    ? "Model: bütün alanlarla eğitilmiş öğrenen sıralayıcı · " + extra[r.embeddings_state]
+    : "Anahtar kelime modeli bulunamadı — yalnızca terim işaretleme kullanılabilir.";
+}
+
+// metindeki aralıkları vurgula (çakışanlardan önce gelen kazanır)
+function highlight(text, spans, render) {
+  const sorted = [...spans].sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  let out = "", pos = 0;
+  for (const s of sorted) {
+    if (s.start < pos) continue;
+    out += esc(text.slice(pos, s.start)) + render(s, text.slice(s.start, s.end));
+    pos = s.end;
+  }
+  return out + esc(text.slice(pos));
+}
+
+// ---------- "neden?" açıklaması: bilgiler sunucudan, etki sırası sıralayıcı modelden gelir
+const nf = (n) => Number(n).toLocaleString("tr-TR");
+function whyHtml(k, d) {
+  const w = k.why; if (!w) return "";
+  const e = w.effect || {}, f = [];
+  if (w.similar) f.push([1, "Benzer konulu makalelerde anahtar kelime olarak kullanılıyor ve bu metinde de geçiyor"]);
+  if (k.in_title) f.push([e.title || 0, "Başlıkta geçiyor"]);
+  f.push([k.tf < 2 ? 0 : w.body_tf === undefined ? e.freq || 0 : Math.max(e.freq || 0, e.body || 0),
+    d.article ? `Makalede <b>${k.tf}</b> kez geçiyor${k.sections && k.sections.length > 1 ? `, ${k.sections.length} ayrı bölümde` : ""}` : `Metinde <b>${k.tf}</b> kez geçiyor`]);
+  f.push([e.corpus || 0, w.kw_count > 0
+    ? `Sistemin öğrendiği ${nf(w.n_docs)} makalenin <b>${nf(w.kw_count)}</b> tanesinde yazarlar bunu anahtar kelime seçmiş`
+    : "Öğrenilen makalelerde anahtar kelime olarak neredeyse hiç yok; nadir, bu metne özgü bir ifade"]);
+  if ((e.place || 0) > 0.15) f.push([e.place, "Metnin başlarında geçiyor"]);
+  if (d.article && k.in_abstract === false) f.push([0, "Özette yok, yalnız makalenin gövdesinde geçiyor"]);
+  f.sort((a, b) => b[0] - a[0]);
+  return `<ul>${f.map(([v, t], i) => `<li>${t}${i === 0 && v > 0.15 ? '<span class="top">en etkili</span>' : ""}</li>`).join("")}</ul>`;
+}
+
+// ---------- kopyala / indir
+// ekranda görünen liste: ilk K öneri. Metinde geçen ek öneriler 10'luk listenin sonuna eklenir; 5'lik listede ek önerilerde durur.
+const shown = (d) => (d.keywords || []).slice(0, K);
+const extras = (d) => [...(d.keywords || []).slice(K).filter((k) => k.why && k.why.similar).map((k) => ({ ...k, kw_count: k.why.kw_count, in_text: true })), ...(d.absent_keywords || [])];
+const pickId = (g, k) => g + ":" + k.keyword;
+const picked = (g, k) => cur().picks[pickId(g, k)] ?? (g === "k");     // ana liste işaretli, ek öneriler işaretsiz başlar
+function chosen() {
+  const d = cur().data;
+  return [...shown(d).filter((k) => picked("k", k)), ...extras(d).filter((k) => picked("a", k)).map((k) => ({ ...k, extra: true }))];
+}
+function flash(msg) { const s = $("#expmsg"); if (!s) return; s.textContent = msg; clearTimeout(flash.t); flash.t = setTimeout(() => { s.textContent = ""; }, 3500); }
+async function copyKeywords() {
+  const c = chosen(); if (!c.length) return flash("Önce en az bir kelime işaretleyin.");
+  const text = "Anahtar Kelimeler: " + c.map((k) => k.keyword).join(", ");
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) {      // pano izni yoksa eski yöntem
+    const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove();
+  }
+  flash(ok ? `${c.length} kelime kopyalandı.` : "Kopyalanamadı; tarayıcı panoya izin vermiyor.");
+}
+function downloadCsv() {
+  const last = cur().data, c = chosen(); if (!c.length) return flash("Önce en az bir kelime işaretleyin.");
+  const cell = (v) => { v = String(v ?? ""); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const head = ["Sıra", "Anahtar kelime", ...(last.show_types ? ["Tür"] : []), "Geçiş sayısı", "Başlıkta", ...(last.article ? ["Bölümler"] : []), "Kaynak"];
+  const rows = c.map((k, i) => [i + 1, k.keyword, ...(last.show_types ? [k.type === "Diğer" ? "genel" : k.type || ""] : []), k.extra ? "" : k.tf, k.extra ? "" : k.in_title ? "evet" : "hayır",
+    ...(last.article ? [(k.sections || []).join(", ")] : []), k.extra ? "ek öneri" : "metin"]);
+  // noktalı virgül + BOM: Türkçe Excel dosyayı doğrudan sütunlara ayırır ve harfleri doğru gösterir
+  const blob = new Blob(["\ufeff" + [head, ...rows].map((r) => r.map(cell).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "anahtar kelimeler" + (last.title ? " - " + last.title.replace(/[\\/:*?"<>|\s]+/g, " ").trim().slice(0, 60).trim() : "") + ".csv";
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); flash(`${c.length} kelime indirildi.`);
+}
+
+function keywordCard(d) {
+  const kws = shown(d), st = cur();
+  const max = Math.max(...kws.map((k) => k.score), 0.0001);
+  const items = kws.map((k, i) => `<li data-i="${i}">
+      <input type="checkbox" ${picked("k", k) ? "checked" : ""} data-pick="${esc(pickId("k", k))}" aria-label="${esc(k.keyword)} seç">
+      <span class="rank">${i + 1}</span>
+      <span><span class="kw">${esc(k.keyword)}</span>${d.show_types ? `<span class="t ${CLS[k.type] || "oth"}">${esc(k.type === "Diğer" ? "genel" : k.type)}</span>` : ""}
+        ${k.in_title ? '<span class="badge">başlıkta</span>' : ""}${k.tf > 1 ? `<span class="badge">×${k.tf}</span>` : ""}${k.why ? `<button class="whybtn" data-why="${i}" data-kw="${esc(k.keyword)}" aria-expanded="${st.why.has(k.keyword)}">${st.why.has(k.keyword) ? "gizle" : "neden?"}</button>` : ""}
+        ${k.sections ? `<span class="secs">${k.sections.map((s) => `<span class="sec ${s === "Özet" ? "abs" : ""}">${esc(s)}</span>`).join("")}</span>` : ""}</span>
+      <span title="puan ${k.score}"><div class="bar" style="width:${Math.max(4, 90 * k.score / max)}px"></div></span>
+      <div class="why" id="why${i}" ${st.why.has(k.keyword) ? "" : "hidden"}>${whyHtml(k, d)}</div>
+    </li>`).join("");
+  let author = "";
+  const where = d.article ? "makalede" : "özette", Where = d.article ? "Makalede" : "Özette";
+  if (d.author_comparison) {
+    // sunucu ilk 15'e göre karşılaştırır; ilk K'nin dışında kalan sıra "bulunmadı" sayılır
+    const ac = d.author_comparison.map((a) => ({ ...a, rank: a.rank <= K ? a.rank : null, later: a.rank > K ? a.rank : null, partial_rank: a.partial_rank <= K ? a.partial_rank : null }));
+    const hit = ac.filter((a) => a.rank).length, inText = ac.filter((a) => a.in_text).length;
+    const absHit = ac.filter((a) => !a.rank && a.absent_rank).length;
+    const partHit = ac.filter((a) => !a.rank && !a.absent_rank && a.partial_rank).length;
+    author = `<div><h2>Yazarın anahtar kelimeleri</h2><ul class="kwlist author">` + ac.map((a) =>
+      a.rank ? `<li><span class="ic ok">✓</span><span>${esc(a.keyword)} <span class="muted">— ${a.rank}. sırada</span></span></li>`
+      : a.absent_rank ? `<li><span class="ic ok">✓</span><span>${esc(a.keyword)} <span class="muted">— ${a.in_text ? "metinde geçiyor" : "metinde yok"}, ek önerilerde ${a.absent_rank}. sırada</span></span></li>`
+      : a.partial_rank ? `<li><span class="ic part" title="Kısmi eşleşme: biri diğerinin içinde geçiyor ve en az yarısını kapsıyor">≈</span><span>${esc(a.keyword)} <span class="muted">— kısmen bulundu: “${esc(a.partial_keyword)}”, ${a.partial_rank}. sırada</span></span></li>`
+      : a.in_text ? `<li><span class="ic no">✗</span><span>${esc(a.keyword)} <span class="muted">— metinde var, ilk ${K}${K === 10 ? "'da" : "'te"} değil${a.later ? ` (${a.later}. sırada)` : ""}</span></span></li>`
+      : `<li><span class="ic na">–</span><span>${esc(a.keyword)} <span class="muted">— ${where} hiç geçmiyor</span></span></li>`).join("") +
+      `</ul><div class="summary">Yazarın <b>${ac.length}</b> anahtar kelimesinden <b>${hit}</b> tanesi ilk ${K} içinde bulundu${partHit ? `, <b>${partHit}</b> tanesi kısmen bulundu` : ""}${absHit ? `, <b>${absHit}</b> tanesi ek önerilerde` : ""}.
+       ${Where} geçenler: ${inText}/${ac.length}.${d.article || d.author_from_text ? " <span class='muted'>(Yazarın kelimeleri " + (d.source === "pdf" ? "PDF'teki" : "metindeki") + " “Anahtar Kelimeler” satırından okundu ve analizden çıkarıldı.)</span>" : ""}</div></div>`;
+  }
+  const abs = extras(d);
+  const absList = abs.length ? `<h2 style="margin-top:18px">Ek öneriler <span class="tag">benzer makalelerde kullanılmış anahtar kelimeler</span></h2>
+    <ul class="kwlist">${abs.map((k, i) => `<li><input type="checkbox" ${picked("a", k) ? "checked" : ""} data-pick="${esc(pickId("a", k))}" aria-label="${esc(k.keyword)} seç"><span class="rank">${i + 1}</span>
+      <span><span class="kw">${esc(k.keyword)}</span><span class="badge">${k.kw_count} makalede anahtar kelime</span><span class="badge">${k.in_text ? "metinde geçiyor" : "metinde yok"}</span></span>
+      <span title="puan ${k.score}"><div class="bar" style="width:${Math.max(4, 90 * k.score / Math.max(...abs.map((x) => x.score), 0.0001))}px; background: var(--oth)"></div></span></li>`).join("")}</ul>` : "";
+  return `<div class="card"><h2>Anahtar kelimeler <span class="tag">metinden, önem sırasına göre</span>
+      <span class="kpick"><span class="muted">İlk</span> <span class="seg" id="kseg" role="group" aria-label="Gösterilecek öneri sayısı">${[5, 10, 15].map((n) => `<button data-k="${n}" class="${n === K ? "on" : ""}" aria-pressed="${n === K}">${n}</button>`).join("")}</span></span></h2>
+    <div class="kwgrid"><div><ul class="kwlist" id="kwl">${items || '<li class="muted">Aday bulunamadı.</li>'}</ul>${absList}
+      ${kws.length ? `<div class="row"><button class="btn" id="copy">Seçilenleri kopyala</button><button class="btn" id="csv">Excel için indir (CSV)</button><span class="muted" id="expmsg" role="status"></span></div>` : ""}</div>${author}</div></div>`;
+}
+
+function articleCard(d) {
+  const a = d.article;
+  const secs = a.sections.map((s) => `${esc(s.name)} <span class="muted">(${s.chars.toLocaleString("tr-TR")} kr.)</span>`).join(" · ");
+  return `<div class="card"><h2>Makale <span class="tag">${d.source === "pdf" ? `PDF · ${a.pages} sayfa` : "yapıştırılan metin"}</span></h2>
+    <dl class="meta">
+      <dt>Başlık (tahmin)</dt><dd>${esc(a.title || "— bulunamadı")}</dd>
+      <dt>Bulunan bölümler</dt><dd>${secs || "—"}</dd>
+      <dt>Ayıklananlar</dt><dd>${a.removed.length ? esc([...new Set(a.removed)].join(", ")) : "—"}${a.author_keywords.length ? ", yazarın anahtar kelimeleri" : ""}</dd>
+      <dt>Yazarın anahtar kelimeleri</dt><dd>${a.author_keywords.length ? esc(a.author_keywords.join(", ")) : "bulunamadı"}</dd>
+      ${a.warnings.length ? `<dt class="warn">Uyarı</dt><dd class="warn">${esc(a.warnings.join(" "))}</dd>` : ""}
+    </dl></div>`;
+}
+
+function textCard(d) {
+  const spans = [];
+  shown(d).forEach((k, i) => k.spans.forEach((s) => spans.push({ ...s, i })));
+  const mk = (s, t) => `<mark class="k" data-i="${s.i}">${esc(t)}<sup>${s.i + 1}</sup></mark>`;
+  if (d.sections) {  // tam makale: bölüm bölüm, açılır
+    const parts = d.sections.map((sec) => {
+      const local = spans.filter((s) => s.start >= sec.start && s.end <= sec.end).map((s) => ({ ...s, start: s.start - sec.start, end: s.end - sec.start }));
+      return `<h3>${esc(sec.name)}</h3>${highlight(d.text.slice(sec.start, sec.end), local, mk)}`;
+    }).join("");
+    return `<div class="card"><details id="cleantext" ${cur().textOpen ? "open" : ""}><summary>Temizlenmiş makale metni <span class="tag">sarı: bulunan anahtar kelimeler</span></summary>
+      <div class="text">${d.title ? `<span class="ttl">${esc(d.title)}</span>` : ""}${parts}</div></details></div>`;
+  }
+  const body = highlight(d.text, spans, mk);
+  return `<div class="card"><h2>Metin <span class="tag">sarı: bulunan anahtar kelimeler</span></h2>
+    <div class="text">${d.title ? `<span class="ttl">${esc(d.title)}</span>` : ""}${body}</div></div>`;
+}
+
+function termSection(d) {
+  const name = (k) => (models.find((m) => m.key === k) || {}).name || k;
+  const opts = [...models.map((m) => [m.key, m.name]), ["compare", "Karşılaştır"]];
+  const panel = (title, spans, sc) => `<div class="sub-card"><h2>${esc(title)} <span class="tag">${spans.length} terim</span>
+      ${sc ? `<span class="muted">Sınır F1 <b>${sc.boundary_F1.toFixed(3)}</b> · Tür F1 <b>${sc.type_F1.toFixed(3)}</b></span>` : ""}</h2>
+      <div class="text">${highlight(d.text, spans, (s, t) => d.show_types ? `<mark class="term ${CLS[s.type]}">${esc(t)}<small>${SHORT[s.type]}</small></mark>` : `<mark class="term one">${esc(t)}</mark>`)}</div></div>`;
+  let inner = "";
+  if (termMode === "compare") {
+    if (d.gold) inner += panel("Altın etiketler (taslak, gözden geçirilecek)", d.gold, null);
+    for (const m of models) inner += panel(m.name, d.results[m.key].spans, d.results[m.key].score);
+  } else if (d.results[termMode]) {
+    inner += panel(name(termMode), d.results[termMode].spans, d.results[termMode].score);
+    if (d.gold) inner += panel("Altın etiketler (taslak, gözden geçirilecek)", d.gold, null);
+  }
+  return `<div class="card"><details id="terms" ${window.termsOpen ? "open" : ""}><summary>Terim işaretleme: ${d.show_types ? "metindeki tüm Süreç / Görev / Malzeme ifadeleri" : "metindeki bütün terimler"}</summary>
+    <div class="row">${d.show_types ? `<div class="legend"><span style="--c: var(--pro)">Süreç / yöntem</span><span style="--c: var(--tsk)">Görev</span><span style="--c: var(--mat)">Malzeme</span></div>`
+      : `<div class="muted" style="max-width:520px">Bu metin fen / mühendislik dışı görünüyor. Süreç / Görev / Malzeme türleri o alanlar için tanımlandığından burada gösterilmiyor.</div>`}
+    <div class="seg ml" id="tseg">${opts.map(([k, n]) => `<button data-k="${k}" class="${k === termMode ? "on" : ""}">${esc(n)}</button>`).join("")}</div></div>
+    ${inner}</details></div>`;
+}
+
+function render() {
+  const st = cur(), last = st.data;
+  if (!last) { $("#output").innerHTML = st.status; return; }
+  $("#output").innerHTML = (last.article ? articleCard(last) : "") + (last.keywords ? keywordCard(last) + textCard(last) : "")
+    + (models.length && last.results ? termSection(last) : "");
+  const marks = (i) => $("#output").querySelectorAll(`mark.k[data-i="${i}"]`);
+  $("#output").querySelectorAll("#kwl li[data-i], mark.k").forEach((el) => {
+    el.onmouseenter = () => marks(el.dataset.i).forEach((m) => m.classList.add("hl"));
+    el.onmouseleave = () => $("#output").querySelectorAll("mark.hl").forEach((m) => m.classList.remove("hl"));
+  });
+  $("#output").querySelectorAll("input[data-pick]").forEach((c) => c.onchange = () => { st.picks[c.dataset.pick] = c.checked; });
+  $("#output").querySelectorAll(".whybtn").forEach((b) => b.onclick = () => {
+    const w = $("#why" + b.dataset.why); w.hidden = !w.hidden; b.setAttribute("aria-expanded", String(!w.hidden)); b.textContent = w.hidden ? "neden?" : "gizle";
+    st.why[w.hidden ? "delete" : "add"](b.dataset.kw);
+  });
+  if ($("#copy")) { $("#copy").onclick = copyKeywords; $("#csv").onclick = downloadCsv; }
+  $("#output").querySelectorAll("#kseg button").forEach((b) => b.onclick = () => { K = +b.dataset.k; render(); $(`#kseg [data-k="${K}"]`).focus(); });
+  const det = $("#terms"), txt = $("#cleantext");
+  if (det) det.ontoggle = () => { window.termsOpen = det.open; };
+  if (txt) txt.ontoggle = () => { st.textOpen = txt.open; };
+  $("#output").querySelectorAll("#tseg button").forEach((b) => b.onclick = () => { termMode = b.dataset.k; render(); });
+}
+
+const busy = (on) => { $("#run").disabled = on; $("#run").textContent = on ? "İşleniyor…" : "Anahtar kelimeleri bul"; };
+async function run() {
+  const text = $("#input").value;
+  if (!text.trim()) return;
+  if (example && (text !== example.text || $("#title").value !== (example.title || ""))) { example = null; }
+  const req = begin("abstract", '<div class="card muted">Metin analiz ediliyor…</div>'), ex = example;
+  busy(true);
+  try {
+    const body = { text, title: $("#title").value, k: KMAX };
+    if (ex) { body.gold = ex.gold; body.author_keywords = ex.keywords; }
+    const r = await fetch("/api/tag", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await r.json();
+    if (data.error) throw new Error(data.error);
+    if (finish("abstract", req, { ...data, gold: ex && ex.gold })) busy(false);
+  } catch (e) {
+    if (finish("abstract", req, null, `<div class="card err">Hata: ${esc(e.message)}</div>`)) busy(false);
+  }
+}
+
+$("#run").onclick = run;
+$("#input").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
+// örnek makale kullanıcının kendi metninin yerine geçtiyse geri alınabilir
+let saved = null;
+const setSaved = (s) => { saved = s; $("#undo").hidden = !s; };
+$("#clear").onclick = () => { $("#input").value = ""; $("#title").value = ""; example = null; setSaved(null); begin("abstract", ""); busy(false); };
+$("#example").onclick = async () => {
+  const ex = await fetch("/api/example").then((r) => r.json());
+  if (ex.error) return;
+  const text = $("#input").value, title = $("#title").value;
+  const own = (text.trim() || title.trim()) && !(example && text === example.text && title === (example.title || ""));
+  if (own) setSaved({ text, title, state: S.abstract });
+  example = ex; $("#input").value = ex.text; $("#title").value = ex.title || "";
+  run();
+};
+$("#undobtn").onclick = () => {
+  $("#input").value = saved.text; $("#title").value = saved.title; example = null;
+  S.abstract = { ...saved.state, req: S.abstract.req + 1 };      // örneğin yanıtı hâlâ yoldaysa atılsın
+  if (!S.abstract.data) S.abstract.status = "";
+  setSaved(null); busy(false); render();
+};
+$("#input").addEventListener("input", () => setSaved(null));
+
+// ---------- sonuçlar sekmesi
+let resultsLoaded = false;
+async function loadResults() {
+  if (resultsLoaded) return;
+  const data = await fetch("/api/results").then((r) => r.json());
+  resultsLoaded = true;
+  const bar = (v, s = 200) => `<span class="rbar" style="width:${Math.round(v * s)}px"></span>${v.toFixed(3)}`;
+  if (data.keywords) {
+    const k = data.keywords, res = k.results;
+    const best = Object.entries(res).sort((a, b) => b[1]["F1@5"] - a[1]["F1@5"])[0][0];
+    $("#kwInfo").textContent = `${k.n_test} test makalesi · yazar anahtar kelimeleriyle`;
+    const kp = (r, m) => (r[m] !== undefined ? r[m].toFixed(3) : "–");
+    let h = `<p><b>Uygulamanın güncel hâli</b> (bütün alanlarla eğitim), özet testi F1@5 / F1@10: fen 2.036 makale <b>0,299 / 0,251</b> ·
+      diğer alanlar 13.728 makale <b>0,371 / 0,302</b>. Aşağıdaki yöntem karşılaştırması yalnız fen makaleleriyle kurulan ilk sürümle yapıldı.</p>
+      <table><tr><th>Yöntem</th><th>P@5</th><th>R@5</th><th>F1@5</th><th>P@10</th><th>R@10</th><th>F1@10</th><th title="kısmi eşleşme">Kısmi F1@5</th><th title="kısmi eşleşme">Kısmi F1@10</th></tr>`;
+    for (const [name, r] of Object.entries(res)) {
+      h += `<tr class="${name === best ? "best" : ""}"><td>${esc(name)}</td><td>${r["P@5"].toFixed(3)}</td><td>${r["R@5"].toFixed(3)}</td><td>${bar(r["F1@5"], 150)}</td>
+        <td>${r["P@10"].toFixed(3)}</td><td>${r["R@10"].toFixed(3)}</td><td>${bar(r["F1@10"], 150)}</td><td>${kp(r, "kF1@5")}</td><td>${kp(r, "kF1@10")}</td></tr>`;
+    }
+    h += "</table>";
+    if (k.absent) {
+      const a = k.absent;
+      h += `<h2 style="margin-top:22px">Metinde geçmeyen anahtar kelimeler <span class="tag">${a.n_docs} makale · sözlük ${a.vocab} ifade</span></h2>
+        <table><tr><th>Yöntem</th><th>P@5</th><th>R@5</th></tr>${Object.entries(a.results).map(([n, r]) =>
+          `<tr><td>${esc(n)}</td><td>${r["P@5"].toFixed(3)}</td><td>${bar(r["R@5"], 150)}</td></tr>`).join("")}</table>
+        <h2 style="margin-top:22px">Birleşik liste <span class="tag">metinden + metin dışı, tüm yazar kelimelerine göre</span></h2>
+        <table><tr><th>Liste (metinden + metin dışı)</th><th>P</th><th>R</th><th>F1</th><th>Kısmi F1</th></tr>${Object.entries(k.combined).map(([n, r]) =>
+          `<tr><td>${esc(n)}</td><td>${r.P.toFixed(3)}</td><td>${r.R.toFixed(3)}</td><td>${bar(r.F1, 150)}</td><td>${r.kF1.toFixed(3)}</td></tr>`).join("")}</table>`;
+    }
+    if (k.learning_curve) {
+      h += `<h2 style="margin-top:22px">Veri miktarı analizi <span class="tag">sıralayıcının eğitildiği makale sayısı</span></h2>
+        <table><tr><th>Eğitim makalesi</th><th>F1@5</th><th>F1@10</th><th>Kısmi F1@5</th></tr>${Object.entries(k.learning_curve).map(([n, r]) =>
+          `<tr><td>${n}</td><td>${bar(r["F1@5"], 150)}</td><td>${r["F1@10"].toFixed(3)}</td><td>${r["kF1@5"].toFixed(3)}</td></tr>`).join("")}</table>`;
+    }
+    $("#kwTable").innerHTML = h;
+    $("#kwNote").innerHTML = `P@5: ilk 5 önerinin kaçı yazarın anahtar kelimesi · R@10: yazarın anahtar kelimelerinin kaçı ilk 10'da.
+      <b>Üst sınır:</b> yazar anahtar kelimelerinin yalnızca %${(k.present_upper_bound * 100).toFixed(1)}'i özet metninde geçiyor;
+      metinden seçen hiçbir yöntem bunun üstüne çıkamaz.`;
+  } else $("#kwTable").textContent = "Sonuç yok — run_keywords.py çalıştırın.";
+  if (data.terms) {
+    const res = data.terms.test, st = data.terms.settings || {};
+    const first = Object.values(res)[0];
+    $("#termInfo").textContent = `${st.test_docs || "?"} özet · ${first.boundary.gold} terim · elle etiketli`;
+    let h = `<table><tr><th>Yöntem</th><th>Sınır F1</th><th>Tür F1</th><th>Kısmi örtüşme</th>${TYPES.map((t) => `<th>${t}</th>`).join("")}</tr>`;
+    for (const [name, r] of Object.entries(res)) {
+      h += `<tr><td>${esc(name)}</td><td>${bar(r.boundary.F1, 150)}</td><td>${bar(r.strict.F1, 150)}</td><td>${r.overlap.F1.toFixed(3)}</td>
+        ${TYPES.map((t) => `<td>${r.per_type[t].F1.toFixed(3)}</td>`).join("")}</tr>`;
+    }
+    $("#termTable").innerHTML = h + "</table>";
+  } else $("#termTable").textContent = "Sonuç yok — run_experiments.py çalıştırın.";
+}
+
+init();
+</script>
+</body>
+</html>

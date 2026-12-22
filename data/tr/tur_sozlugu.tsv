@@ -1,0 +1,707 @@
+# Türlü terim sözlüğü (elle etiketlenmiş tohum sözlük)
+# Kaynak: DergiPark fen/mühendislik eğitim kümesinde en sık geçen 700 yazar anahtar kelimesi.
+# Türler (ScienceIE tanımlarının Türkçe uyarlaması):
+#   Süreç  = yöntem, teknik, algoritma, model, işlem, analiz, araç/yazılım/donanım, doğal süreç/olgu
+#   Görev  = çözülmek istenen problem, uygulamanın amacı (ör. sınıflandırma, nesne tespiti, tahmin)
+#   Malzeme = fiziksel malzeme/madde, organizma/ürün, veri/veri seti/kaynak
+#   Diğer  = yukarıdakilere girmeyen (yer adı, özellik/ölçüm büyüklüğü, alan adı, genel kavram, İngilizce)
+# Not: "Diğer" etiketli kelimeler terim sayılmaz; yalnızca dizinlemede kullanılan üç tür işaretlenir.
+makine öğrenmesi	Süreç
+derin öğrenme	Süreç
+optimizasyon	Görev
+mekanik özellikler	Diğer
+yapay sinir ağları	Süreç
+türkiye	Diğer
+sürdürülebilirlik	Diğer
+sınıflandırma	Görev
+görüntü işleme	Süreç
+yapay zeka	Süreç
+yüzey pürüzlülüğü	Diğer
+bulanık mantık	Süreç
+yapay zekâ	Süreç
+basınç dayanımı	Diğer
+adsorpsiyon	Süreç
+çok kriterli karar verme	Süreç
+güneş enerjisi	Malzeme
+mikroyapı	Diğer
+iklim değişikliği	Süreç
+eklemeli imalat	Süreç
+aşınma	Süreç
+makine öğrenimi	Süreç
+iş sağlığı ve güvenliği	Diğer
+enerji verimliliği	Görev
+yenilenebilir enerji	Malzeme
+sonlu elemanlar yöntemi	Süreç
+cbs	Süreç
+uzaktan algılama	Süreç
+veri madenciliği	Süreç
+deprem	Süreç
+kompozit	Malzeme
+doğal dil işleme	Süreç
+ahp	Süreç
+sonlu elemanlar analizi	Süreç
+genetik algoritma	Süreç
+enerji	Diğer
+ısıl işlem	Süreç
+kalite	Diğer
+sertlik	Diğer
+uçucu kül	Malzeme
+modelleme	Süreç
+antioksidan	Malzeme
+siber güvenlik	Görev
+verimlilik	Diğer
+fiziksel özellikler	Diğer
+verim	Diğer
+antioksidan aktivite	Diğer
+çanakkale	Diğer
+geri dönüşüm	Süreç
+nesnelerin interneti	Süreç
+tahmin	Görev
+beton	Malzeme
+coğrafi bilgi sistemleri	Süreç
+tasarım	Diğer
+sıcaklık	Diğer
+ısı transferi	Süreç
+korozyon	Süreç
+bibliyometrik analiz	Süreç
+karakterizasyon	Süreç
+bor	Malzeme
+ergonomi	Diğer
+topsıs	Süreç
+konya	Diğer
+renk	Diğer
+had	Süreç
+bartın	Diğer
+endüstri 4.0	Diğer
+regresyon analizi	Süreç
+simülasyon	Süreç
+toz metalurjisi	Süreç
+dft	Süreç
+atık yönetimi	Görev
+su kalitesi	Diğer
+cnn	Süreç
+duygu analizi	Görev
+gıda güvenliği	Görev
+iş güvenliği	Diğer
+titreşim	Süreç
+flora	Malzeme
+ısparta	Diğer
+hesaplamalı akışkanlar dinamiği	Süreç
+ağır metal	Malzeme
+lstm	Süreç
+alüminyum	Malzeme
+kızılçam	Malzeme
+yapay sinir ağı	Süreç
+biyokütle	Malzeme
+covid-19	Diğer
+buğday	Malzeme
+enerji tüketimi	Diğer
+gnss	Süreç
+kinetik	Süreç
+sosyal medya	Malzeme
+transfer öğrenme	Süreç
+xrd	Süreç
+kümeleme	Görev
+insansız hava aracı	Malzeme
+sağlık	Diğer
+sonlu elemanlar metodu	Süreç
+schiff bazı	Malzeme
+xgboost	Süreç
+destek vektör makineleri	Süreç
+regresyon	Süreç
+nanoakışkan	Malzeme
+hava kirliliği	Diğer
+kütahya	Diğer
+aktif karbon	Malzeme
+covıd-19	Diğer
+performans	Diğer
+risk analizi	Süreç
+iş kazası	Diğer
+ziraat	Diğer
+veterinerlik ve gıda bilimleri	Diğer
+kuraklık	Süreç
+emisyon	Süreç
+bakır	Malzeme
+kurutma	Süreç
+dayanım	Diğer
+karbon ayak izi	Diğer
+güvenlik	Diğer
+afet yönetimi	Görev
+ansys	Süreç
+taguchi metodu	Süreç
+metin madenciliği	Süreç
+anova	Süreç
+güçlendirme	Süreç
+uçucu yağ	Malzeme
+çevre	Diğer
+büyük veri	Malzeme
+sem	Süreç
+sinterleme	Süreç
+mısır	Malzeme
+ince film	Malzeme
+çimento	Malzeme
+eğilme dayanımı	Diğer
+domates	Malzeme
+bilgi güvenliği	Görev
+hidrojen	Malzeme
+rastgele orman	Süreç
+beslenme	Diğer
+pla	Malzeme
+işlenebilirlik	Diğer
+evrişimsel sinir ağları	Süreç
+matematiksel modelleme	Süreç
+pamuk	Malzeme
+elektrikli araç	Malzeme
+izoterm	Süreç
+atık	Malzeme
+3b baskı	Süreç
+arıma	Süreç
+yeşil sentez	Süreç
+sonlu elemanlar	Süreç
+mikrosertlik	Diğer
+antalya	Diğer
+şanlıurfa	Diğer
+biyogaz	Malzeme
+yanma	Süreç
+toz metalürjisi	Süreç
+biyodizel	Malzeme
+kültürel miras	Diğer
+iha	Malzeme
+polipropilen	Malzeme
+gürültü	Diğer
+topluluk öğrenmesi	Süreç
+çelik	Malzeme
+bor karbür	Malzeme
+yüksek fırın cürufu	Malzeme
+toprak	Malzeme
+enerji üretimi	Görev
+tekstil	Diğer
+maliyet	Diğer
+performans analizi	Süreç
+hedef programlama	Süreç
+kitosan	Malzeme
+robotik	Diğer
+antimikrobiyal aktivite	Diğer
+elektrikli araçlar	Malzeme
+3b yazıcı	Malzeme
+pomza	Malzeme
+tarım	Diğer
+havacılık	Diğer
+çkkv	Süreç
+çimlenme	Süreç
+anket	Süreç
+harç	Malzeme
+asenkron motor	Malzeme
+sürtünme	Süreç
+kahramanmaraş	Diğer
+çeşit	Diğer
+u-net	Süreç
+coğrafi bilgi sistemleri (cbs)	Süreç
+triboloji	Diğer
+polimer	Malzeme
+rüzgar enerjisi	Malzeme
+tornalama	Süreç
+metroloji	Diğer
+fotovoltaik	Malzeme
+kil	Malzeme
+yazılım testi	Görev
+doğrulama ve validasyon	Süreç
+bulanık ahp	Süreç
+eeg	Malzeme
+ekserji	Diğer
+izmir	Diğer
+eğirdir gölü	Diğer
+dijitalleşme	Diğer
+dijital dönüşüm	Diğer
+bursa	Diğer
+evrişimli sinir ağları	Süreç
+eğitim	Diğer
+orman	Malzeme
+üretim	Diğer
+turizm	Diğer
+ysa	Süreç
+ısıl iletkenlik	Diğer
+ısı pompası	Malzeme
+grafen	Malzeme
+aerodinamik	Diğer
+fonksiyonel gıda	Malzeme
+hidrojeokimya	Diğer
+yalın üretim	Süreç
+uygulamalı ve endüstriyel fizik	Diğer
+sayısal analiz	Süreç
+parçacık sürü optimizasyonu	Süreç
+fdm	Süreç
+kömür	Malzeme
+analitik hiyerarşi süreci	Süreç
+morfoloji	Diğer
+termal özellikler	Diğer
+heyelan	Süreç
+taşkın	Süreç
+soğutma	Süreç
+dizel motor	Malzeme
+karar ağaçları	Süreç
+yoğunluk	Diğer
+gıs	Süreç
+çinko	Malzeme
+deney tasarımı	Süreç
+evrişimli sinir ağı	Süreç
+fauna	Malzeme
+mobilya	Malzeme
+kompozit malzemeler	Malzeme
+kesme kuvveti	Diğer
+karar verme	Görev
+reba	Süreç
+çekme testi	Süreç
+sürtünme katsayısı	Diğer
+titanyum	Malzeme
+kompozit malzeme	Malzeme
+ekmek	Malzeme
+atıksu	Malzeme
+özellik seçimi	Görev
+sayısal modelleme	Süreç
+kalite kontrol	Görev
+reoloji	Diğer
+yağış	Süreç
+yakıt tüketimi	Diğer
+2	Diğer
+nesne tespiti	Görev
+kolemanit	Malzeme
+eskişehir	Diğer
+balıkesir	Diğer
+istanbul	Diğer
+büyüme	Süreç
+ftır	Süreç
+rüzgâr enerjisi	Malzeme
+anomali tespiti	Görev
+turkey	Diğer
+maliyet analizi	Süreç
+antimikrobiyal	Diğer
+silis dumanı	Malzeme
+matlab	Süreç
+elektronik	Diğer
+kestirimci bakım	Görev
+niğde	Diğer
+öznitelik seçimi	Görev
+taguchi yöntemi	Süreç
+katalizör	Malzeme
+analiz	Diğer
+depolama	Süreç
+fotogrametri	Süreç
+zeolit	Malzeme
+borik asit	Malzeme
+istatistiksel analiz	Süreç
+hidrojeoloji	Diğer
+karar destek sistemleri	Süreç
+risk	Diğer
+kaplama	Süreç
+mikro yapı	Diğer
+artırılmış gerçeklik	Süreç
+ahşap	Malzeme
+bitüm	Malzeme
+pıd	Süreç
+azot	Malzeme
+toprak özellikleri	Diğer
+risk değerlendirmesi	Görev
+karar destek sistemi	Süreç
+arduino	Malzeme
+rekreasyon	Diğer
+koruma	Diğer
+sanal gerçeklik	Süreç
+aşınma direnci	Diğer
+yüksek sıcaklık	Diğer
+protein	Malzeme
+azaltma	Diğer
+yeniden kullanım ve geri dönüşüm	Süreç
+veri analizi	Süreç
+ekstraksiyon	Süreç
+sensör	Malzeme
+enerji tasarrufu	Görev
+enerji yönetimi	Görev
+çekme dayanımı	Diğer
+muğla	Diğer
+promethee	Süreç
+elektrik üretimi	Görev
+içme suyu	Malzeme
+motor performansı	Diğer
+yer seçimi	Görev
+analitik hiyerarşi prosesi	Süreç
+coğrafi bilgi sistemi	Süreç
+zemin iyileştirme	Görev
+mermer	Malzeme
+modifikasyon	Süreç
+ultrases	Süreç
+nanoteknoloji	Diğer
+modal analiz	Süreç
+deformasyon	Süreç
+çevresel etki	Diğer
+hidroksiapatit	Malzeme
+taguchi	Süreç
+gc-ms	Süreç
+flotasyon	Süreç
+kontrol mühendisliği	Diğer
+güç kalitesi	Diğer
+takım aşınması	Süreç
+elektrokoagülasyon	Süreç
+açıklanabilir yapay zeka	Süreç
+parlaklık	Diğer
+dpph	Süreç
+elazığ	Diğer
+biyoçeşitlilik	Diğer
+demir	Malzeme
+tuzluluk	Diğer
+yonga levha	Malzeme
+çankırı	Diğer
+anfıs	Süreç
+gözeneklilik	Diğer
+trend analizi	Süreç
+kireç	Malzeme
+kümeleme analizi	Süreç
+fenolik bileşikler	Malzeme
+diyarbakır	Diğer
+cephus pygmaeus	Malzeme
+dayanıklılık	Diğer
+veri zarflama analizi	Süreç
+çilek	Malzeme
+çok kriterli karar verme (çkkv)	Süreç
+piroliz	Süreç
+cam elyaf	Malzeme
+plc	Malzeme
+çinko oksit	Malzeme
+afyonkarahisar	Diğer
+lojistik regresyon	Süreç
+antibakteriyel aktivite	Diğer
+topoloji optimizasyonu	Süreç
+zno	Malzeme
+metin sınıflandırma	Görev
+kanser	Diğer
+büyük dil modelleri	Süreç
+korelasyon	Süreç
+tekstür	Diğer
+yaşlandırma	Süreç
+termal analiz	Süreç
+metilen mavisi	Malzeme
+fenolik madde	Malzeme
+yolo	Süreç
+destek vektör makinesi	Süreç
+kırılma tokluğu	Diğer
+dinamik analiz	Süreç
+kendiliğinden yerleşen beton	Malzeme
+zenginleştirme	Süreç
+pürüzlülük	Diğer
+hibrit kompozit	Malzeme
+kararlılık	Diğer
+scada	Süreç
+tahminleme	Görev
+uzaktan eğitim	Diğer
+ph	Diğer
+anaç	Malzeme
+damla sulama	Süreç
+yükselti	Diğer
+sarıçam	Malzeme
+peyzaj tasarımı	Görev
+remote sensing	Diğer
+odun dışı orman ürünleri	Malzeme
+kriyojenik işlem	Süreç
+dijital ikiz	Süreç
+özellik çıkarımı	Görev
+swot analizi	Süreç
+hava kalitesi	Diğer
+lif	Malzeme
+blokzincir	Süreç
+tedarik zinciri yönetimi	Görev
+küresel ısınma	Süreç
+planlama	Görev
+inşaat sektörü	Diğer
+hec-ras	Süreç
+mekanik özellik	Diğer
+e-ticaret	Diğer
+döngüsel ekonomi	Diğer
+proje yönetimi	Görev
+havalandırma	Süreç
+nbo	Süreç
+beyin tümörü	Diğer
+alzheimer hastalığı	Diğer
+viskozite	Diğer
+genotip	Malzeme
+lojistik	Diğer
+vosviewer	Süreç
+sıvılaşma	Süreç
+kristal yapı	Diğer
+karbon fiber	Malzeme
+nikel	Malzeme
+mep	Süreç
+earthquake	Diğer
+topsis	Süreç
+kaolin	Malzeme
+temas açısı	Diğer
+yeraltı suyu	Malzeme
+elektriksel iletkenlik	Diğer
+serbest titreşim	Süreç
+kirlilik	Diğer
+risk değerlendirme	Görev
+climate change	Diğer
+ısıl konfor	Diğer
+hidrojen üretimi	Görev
+ti6al4v	Malzeme
+entropi	Diğer
+shap	Süreç
+floresans	Süreç
+sol-jel	Süreç
+çatlak	Diğer
+yarmada çekme dayanımı	Diğer
+agrega	Malzeme
+nanokompozit	Malzeme
+doğu kayını	Malzeme
+machine learning	Diğer
+grafit	Malzeme
+deep learning	Diğer
+insan sağlığı	Diğer
+fiziksel ve mekanik özellikler	Diğer
+karaçam	Malzeme
+eğilme direnci	Diğer
+ağaç malzeme	Malzeme
+erozyon	Süreç
+fotovoltaik sistem	Malzeme
+yenilenebilir enerji kaynakları	Malzeme
+güç sistemleri	Malzeme
+su kaynakları	Malzeme
+dönüşüm ve depolama (kimyasal ve elektiksel hariç)	Diğer
+ıot	Süreç
+yanıt yüzey yöntemi	Süreç
+mikrodalga	Süreç
+geopolimer	Malzeme
+sustainability	Diğer
+antioksidan kapasite	Diğer
+water quality	Diğer
+van	Diğer
+gezgin satıcı problemi	Görev
+montaj hattı dengeleme	Görev
+hiperparametre optimizasyonu	Görev
+frezeleme	Süreç
+doku mühendisliği	Diğer
+burdur	Diğer
+sosyal ağlar	Malzeme
+landsat	Malzeme
+köpük beton	Malzeme
+grafen oksit	Malzeme
+titanyum dioksit	Malzeme
+xrf	Süreç
+görüntü sınıflandırma	Görev
+meme kanseri	Diğer
+porozite	Diğer
+jeotermal	Malzeme
+özdirenç	Diğer
+orman yangını	Diğer
+karbon	Malzeme
+alümina	Malzeme
+polimer kompozitler	Malzeme
+restorasyon	Süreç
+python	Süreç
+dalgacık dönüşümü	Süreç
+3d baskı	Süreç
+oksidasyon	Süreç
+evrişimsel sinir ağı	Süreç
+arıtma çamuru	Malzeme
+demiryolu	Diğer
+kontrol	Diğer
+nokta bulutu	Malzeme
+kayma dayanımı	Diğer
+stabilite	Diğer
+ekoloji	Diğer
+duyarlılık analizi	Süreç
+inovasyon	Diğer
+ağaçlandırma	Süreç
+epoksi	Malzeme
+random forest	Diğer
+farkındalık	Diğer
+adme	Süreç
+transformatör	Malzeme
+kesme parametreleri	Diğer
+parkinson hastalığı	Diğer
+halk sağlığı	Diğer
+yorulma	Süreç
+mobilya sektörü	Diğer
+arazi kullanımı	Diğer
+ahşap malzeme	Malzeme
+kastamonu	Diğer
+tuğla	Malzeme
+vernik	Malzeme
+teknoloji	Diğer
+monte carlo simülasyonu	Süreç
+cfd	Süreç
+ayçiçeği	Malzeme
+delme	Süreç
+titreşim analizi	Süreç
+temel bileşen analizi	Süreç
+antibakteriyel	Diğer
+çelik lif	Malzeme
+telekomünikasyon	Diğer
+mimari tasarım	Diğer
+kaynak	Süreç
+probiyotik	Malzeme
+sakarya	Diğer
+mekatronik sistemlerin simülasyonu	Diğer
+modellenmesi ve programlanması	Diğer
+pca	Süreç
+seleksiyon	Süreç
+akıllı tarım	Diğer
+sinir ağları	Süreç
+ekonomik analiz	Süreç
+bulanık topsıs	Süreç
+hydrogeochemistry	Diğer
+algoritma	Süreç
+ısı yalıtımı	Görev
+afet	Diğer
+görüntü tahrifi	Görev
+sıcak presleme	Süreç
+pvc	Malzeme
+sulama	Süreç
+egzoz emisyonları	Malzeme
+tarımsal atık	Malzeme
+seramik	Malzeme
+taşıma gücü	Diğer
+aktivasyon enerjisi	Diğer
+perlit	Malzeme
+homo-lumo	Süreç
+patates	Malzeme
+segmentasyon	Görev
+polilaktik asit	Malzeme
+enerji depolama	Görev
+tga	Süreç
+insansız hava araçları	Malzeme
+bert	Süreç
+inşaat mühendisliği	Diğer
+chatgpt	Süreç
+bilişsel radyo	Süreç
+donma-çözülme	Süreç
+sodyum aljinat	Malzeme
+fenolik bileşik	Malzeme
+makine öğrenme	Süreç
+iklim	Diğer
+yığma yapılar	Malzeme
+jelatin	Malzeme
+meslek hastalığı	Diğer
+zaman serileri	Malzeme
+talaşlı imalat	Süreç
+atık su	Malzeme
+ısıtma	Süreç
+statik analiz	Süreç
+eğirdir lake	Diğer
+ekstrüzyon	Süreç
+ndvı	Süreç
+ti-6al-4v	Malzeme
+dondurarak kurutma	Süreç
+termal iletkenlik	Diğer
+endemik	Diğer
+doğrusal olmayan analiz	Süreç
+bulanık kümeler	Süreç
+çimento harcı	Malzeme
+süs bitkileri	Malzeme
+ankara	Diğer
+mercimek	Malzeme
+peyzaj mimarlığı	Diğer
+yongalevha	Malzeme
+orman ürünleri sanayi	Diğer
+radyasyon zırhlama	Görev
+hplc	Süreç
+naive bayes	Süreç
+odun anatomisi	Diğer
+ormancılık	Diğer
+kavak	Malzeme
+elastikiyet modülü	Diğer
+emprenye	Süreç
+abs	Malzeme
+hidrojel	Malzeme
+park	Diğer
+karbon nanotüp	Malzeme
+tedarikçi seçimi	Görev
+mekanik alaşımlama	Süreç
+raspberry pi	Malzeme
+co2 emisyonu	Malzeme
+katı atık	Malzeme
+pekiştirmeli öğrenme	Süreç
+gerilme	Diğer
+hafif beton	Malzeme
+virüs	Malzeme
+çözünürlük	Diğer
+dinamikler	Diğer
+titreşim ve titreşim kontrolü	Diğer
+cfrp	Malzeme
+yüzey modifikasyonu	Süreç
+elektrik enerjisi taşıma	Diğer
+şebeke ve sistemleri	Diğer
+fotovoltaik sistemler	Malzeme
+katmanlı imalat	Süreç
+doğal frekans	Diğer
+elektrik enerjisi üretimi (yenilenebilir kaynaklar dahil	Diğer
+fotovoltaikler hariç)	Diğer
+android	Süreç
+sera	Malzeme
+betonarme kiriş	Malzeme
+inşaat	Diğer
+etkinlik	Diğer
+borlama	Süreç
+biyosensör	Malzeme
+bazalt	Malzeme
+betonarme	Malzeme
+çok amaçlı optimizasyon	Süreç
+sulak alan	Diğer
+metaverse	Diğer
+mobil uygulama	Malzeme
+ısı borusu	Malzeme
+adli bilişim	Görev
+kanat profili	Malzeme
+3d yazıcı	Malzeme
+nar	Malzeme
+traktör	Malzeme
+mühendislik eğitimi	Diğer
+yüzey özellikleri	Diğer
+zaman serisi	Malzeme
+değer akış haritalama	Süreç
+yüz tanıma	Görev
+literatür taraması	Süreç
+gamıt/globk	Süreç
+tahribatsız muayene	Süreç
+burkulma	Süreç
+kereste	Malzeme
+saldırı tespiti	Görev
+sinyal işleme	Süreç
+google earth engine	Süreç
+pso	Süreç
+enkapsülasyon	Süreç
+cop	Diğer
+pm10	Malzeme
+kenevir	Malzeme
+tio2	Malzeme
+metasezgisel algoritmalar	Süreç
+hidroliz	Süreç
+pandemi	Diğer
+hasar	Diğer
+çok ölçütlü karar verme	Süreç
+sürdürülebilir ulaşım	Diğer
+bentonit	Malzeme
+su kirliliği	Diğer
+pmma	Malzeme
+veri güvenliği	Görev
+biyomekanik	Diğer
+zaman serisi analizi	Süreç
+yeni kayıt	Diğer
+stabilizasyon	Süreç
+kentsel dönüşüm	Diğer
+yazılım	Malzeme
+ilerleme hızı	Diğer
+renk giderimi	Görev
+toplam fenolik madde	Malzeme
+havza	Diğer
+b4c	Malzeme
+sönümleme	Süreç
+etnobotanik	Diğer
+mermer tozu	Malzeme
+yerleşime uygunluk	Diğer
+haritalama	Görev
+kırsal kalkınma	Diğer
+epdm	Malzeme
+gri ilişkisel analiz	Süreç
+twitter	Malzeme
+hesaplamalı akışkanlar dinamiği (had)	Süreç
+su ürünleri	Malzeme

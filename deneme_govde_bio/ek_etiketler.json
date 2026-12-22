@@ -1,0 +1,783 @@
+{
+ "_aciklama": "Ek BIO ayar özetleri: test dergilerinden sabit tohumla (2026) seçilen 18 özetin terim etiketleri.\n\n    cd src\n    python ek_etiketler.py      # → data/tr/ek_etiketler.json, data/tr/ek_ayar.jsonl\n\nEtiketleyen: Claude (TASLAK; modellerin çıktısı görülmeden yazıldı) — öğrenci tarafından gözden geçirilmelidir.\nYalnızca ayar/seçim için kullanılır; altın test kümesine (20 özet) dahil değildir.\nTerimler metinde geçtiği biçimiyle yazılır, aynı biçimin bütün geçişleri etiketlenir.",
+ "1607204": [
+  [
+   "bilgi yönetimi",
+   "Görev"
+  ],
+  [
+   "bilgi paylaşımını",
+   "Görev"
+  ],
+  [
+   "Bilgi Yönetimi Olgunluk Modelleri",
+   "Süreç"
+  ],
+  [
+   "BYOM",
+   "Süreç"
+  ],
+  [
+   "Bilgi Yönetimi Olgunluk Modeli",
+   "Süreç"
+  ],
+  [
+   "Ü-BYOM",
+   "Süreç"
+  ]
+ ],
+ "578817": [
+  [
+   "deprem senaryosu",
+   "Süreç"
+  ],
+  [
+   "Analitik Hiyerarşi Yöntemi",
+   "Süreç"
+  ],
+  [
+   "AHY",
+   "Süreç"
+  ],
+  [
+   "Coğrafi Bilgi Sistemleriyle",
+   "Süreç"
+  ],
+  [
+   "CBS",
+   "Süreç"
+  ],
+  [
+   "heyelan",
+   "Süreç"
+  ],
+  [
+   "su baskını",
+   "Süreç"
+  ],
+  [
+   "çok kriterli karar verme problemlerinin",
+   "Görev"
+  ],
+  [
+   "yerleşime uygun alanların seçim problemi",
+   "Görev"
+  ]
+ ],
+ "396035": [
+  [
+   "AnadoluKaraçamı",
+   "Malzeme"
+  ],
+  [
+   "Pinus nigra",
+   "Malzeme"
+  ],
+  [
+   "kozalak",
+   "Malzeme"
+  ],
+  [
+   "korelasyon analizi",
+   "Süreç"
+  ],
+  [
+   "silvikültürel uygulamaları",
+   "Görev"
+  ]
+ ],
+ "1625172": [
+  [
+   "İnsansız hava araçları",
+   "Malzeme"
+  ],
+  [
+   "İHA",
+   "Malzeme"
+  ],
+  [
+   "DJI Mavic 3T",
+   "Malzeme"
+  ],
+  [
+   "afet yönetiminde",
+   "Görev"
+  ],
+  [
+   "stratejik planlamalara",
+   "Görev"
+  ],
+  [
+   "Analitik Hiyerarşi Süreci",
+   "Süreç"
+  ],
+  [
+   "AHP",
+   "Süreç"
+  ],
+  [
+   "Pisagor Bulanık TOPSIS yöntemleri",
+   "Süreç"
+  ]
+ ],
+ "301718": [
+  [
+   "Transglutaminaz",
+   "Malzeme"
+  ],
+  [
+   "TG",
+   "Malzeme"
+  ],
+  [
+   "glutamin",
+   "Malzeme"
+  ],
+  [
+   "lisin",
+   "Malzeme"
+  ],
+  [
+   "proteinlerin",
+   "Malzeme"
+  ],
+  [
+   "proteinlerde",
+   "Malzeme"
+  ],
+  [
+   "transferazdır",
+   "Malzeme"
+  ],
+  [
+   "yarım yağlı Kaşar peyniri",
+   "Malzeme"
+  ],
+  [
+   "Kaşar peyniri",
+   "Malzeme"
+  ],
+  [
+   "TG enzimi",
+   "Malzeme"
+  ],
+  [
+   "TA.XT.plus tekstür cihazı",
+   "Malzeme"
+  ],
+  [
+   "çapraz bağlanmasıyla",
+   "Süreç"
+  ],
+  [
+   "Çapraz bağlama",
+   "Süreç"
+  ],
+  [
+   "fiziko-kimyasalanalizlerden",
+   "Süreç"
+  ],
+  [
+   "tekstür analizsonuçları",
+   "Süreç"
+  ],
+  [
+   "Olgunlaşma",
+   "Süreç"
+  ]
+ ],
+ "958400": [
+  [
+   "sağlık risk değerlendirmesi",
+   "Görev"
+  ],
+  [
+   "sağlık risk değerlendirmesini",
+   "Görev"
+  ],
+  [
+   "içme suyu kaynaklarının",
+   "Malzeme"
+  ],
+  [
+   "su örneklerine",
+   "Malzeme"
+  ],
+  [
+   "Mg",
+   "Malzeme"
+  ],
+  [
+   "HCO3",
+   "Malzeme"
+  ],
+  [
+   "As",
+   "Malzeme"
+  ],
+  [
+   "Sağlık riski değerlendirme yöntemi",
+   "Süreç"
+  ]
+ ],
+ "1825322": [
+  [
+   "bibliyometrik yöntemlerle",
+   "Süreç"
+  ],
+  [
+   "Literatür taraması",
+   "Süreç"
+  ],
+  [
+   "Trend analizleri",
+   "Süreç"
+  ],
+  [
+   "iş sağlığı ve güvenliği",
+   "Görev"
+  ],
+  [
+   "Web of Science veritabanından",
+   "Malzeme"
+  ],
+  [
+   "RStudio",
+   "Malzeme"
+  ],
+  [
+   "VOSviewer yazılımları",
+   "Malzeme"
+  ],
+  [
+   "tarım makineleri",
+   "Malzeme"
+  ],
+  [
+   "traktörler",
+   "Malzeme"
+  ]
+ ],
+ "454097": [
+  [
+   "elektronik cihazlar",
+   "Malzeme"
+  ],
+  [
+   "e-eşya",
+   "Malzeme"
+  ],
+  [
+   "AEEE",
+   "Malzeme"
+  ],
+  [
+   "tehlikeli maddeleriçeren",
+   "Malzeme"
+  ],
+  [
+   "televizyon",
+   "Malzeme"
+  ],
+  [
+   "buzdolabı",
+   "Malzeme"
+  ],
+  [
+   "çamaşır makinesi",
+   "Malzeme"
+  ],
+  [
+   "elektrikli süpürge",
+   "Malzeme"
+  ],
+  [
+   "geri dönüşüm",
+   "Görev"
+  ],
+  [
+   "AEEE yönetimine",
+   "Görev"
+  ],
+  [
+   "küme örtme problemi",
+   "Görev"
+  ]
+ ],
+ "466402": [
+  [
+   "Tanacetum",
+   "Malzeme"
+  ],
+  [
+   "Tanacetum parthenium",
+   "Malzeme"
+  ],
+  [
+   "T. parthenium",
+   "Malzeme"
+  ],
+  [
+   "T. argenteum",
+   "Malzeme"
+  ],
+  [
+   "partenolit",
+   "Malzeme"
+  ],
+  [
+   "tıbbi bitki",
+   "Malzeme"
+  ],
+  [
+   "örtü tüyleri",
+   "Malzeme"
+  ],
+  [
+   "enine ve yüzeysel kesitlerışık mikroskobu",
+   "Malzeme"
+  ]
+ ],
+ "358730": [
+  [
+   "EEG işaretlerinde",
+   "Malzeme"
+  ],
+  [
+   "EEG işaretinin",
+   "Malzeme"
+  ],
+  [
+   "EEG işaretlerindeki",
+   "Malzeme"
+  ],
+  [
+   "EEG işaretleri",
+   "Malzeme"
+  ],
+  [
+   "Uyku iğcikleri",
+   "Malzeme"
+  ],
+  [
+   "uyku iğcikleri",
+   "Malzeme"
+  ],
+  [
+   "uyku iğciğinden",
+   "Malzeme"
+  ],
+  [
+   "yapay sinir ağları",
+   "Süreç"
+  ],
+  [
+   "yapay sinir ağı",
+   "Süreç"
+  ],
+  [
+   "morfolojik filtre",
+   "Süreç"
+  ],
+  [
+   "Uzman sistemler",
+   "Süreç"
+  ],
+  [
+   "uyku skorlamalarında",
+   "Görev"
+  ]
+ ],
+ "225001": [
+  [
+   "Empedans uyumlandırma",
+   "Süreç"
+  ],
+  [
+   "empedans uyumlandırma",
+   "Süreç"
+  ],
+  [
+   "adaptif kontrolü",
+   "Süreç"
+  ],
+  [
+   "mikroşerit teknolojisidir",
+   "Süreç"
+  ],
+  [
+   "RF sistemlerde",
+   "Malzeme"
+  ],
+  [
+   "RF sinyaller",
+   "Malzeme"
+  ],
+  [
+   "mikrodenetleyici",
+   "Malzeme"
+  ],
+  [
+   "Yükselteçler",
+   "Malzeme"
+  ],
+  [
+   "uyumlandırma devreleri",
+   "Malzeme"
+  ],
+  [
+   "Küçük sinyal yükselteçleri",
+   "Malzeme"
+  ],
+  [
+   "mikrodalga yükselteç tasarımı",
+   "Görev"
+  ],
+  [
+   "yükselteç tasarımında",
+   "Görev"
+  ],
+  [
+   "kablosuz haberleşme",
+   "Görev"
+  ]
+ ],
+ "1136530": [
+  [
+   "Kendiliğinden yerleşen beton",
+   "Malzeme"
+  ],
+  [
+   "KYB",
+   "Malzeme"
+  ],
+  [
+   "Kendiliğinden yerleşen betonların",
+   "Malzeme"
+  ],
+  [
+   "kendiliğinden yerleşen beton",
+   "Malzeme"
+  ],
+  [
+   "mineral katkıların",
+   "Malzeme"
+  ],
+  [
+   "obsidiyen tozu",
+   "Malzeme"
+  ],
+  [
+   "obsidiyen tozunun",
+   "Malzeme"
+  ],
+  [
+   "obsidiyen",
+   "Malzeme"
+  ],
+  [
+   "çimento",
+   "Malzeme"
+  ],
+  [
+   "kendiliğinden yerleşen taze beton",
+   "Malzeme"
+  ],
+  [
+   "vibrasyon",
+   "Süreç"
+  ],
+  [
+   "yayılma",
+   "Süreç"
+  ],
+  [
+   "V-kutusu",
+   "Süreç"
+  ],
+  [
+   "L-kutusu",
+   "Süreç"
+  ],
+  [
+   "U-kutusu taze beton deneylerine",
+   "Süreç"
+  ],
+  [
+   "basınç dayanımı deneyi",
+   "Süreç"
+  ],
+  [
+   "standart kür",
+   "Süreç"
+  ]
+ ],
+ "1769848": [
+  [
+   "şenil kumaşların",
+   "Malzeme"
+  ],
+  [
+   "Şenil kumaşların",
+   "Malzeme"
+  ],
+  [
+   "şenil iplik",
+   "Malzeme"
+  ],
+  [
+   "döşemelik kumaşlara",
+   "Malzeme"
+  ],
+  [
+   "bitim işlemleridir",
+   "Süreç"
+  ],
+  [
+   "bitim işlemi",
+   "Süreç"
+  ],
+  [
+   "bitim işlemleri",
+   "Süreç"
+  ],
+  [
+   "Aşınma direnci test",
+   "Süreç"
+  ]
+ ],
+ "469466": [
+  [
+   "Yarı-gözetimli verisınıflandırma",
+   "Görev"
+  ],
+  [
+   "yarı-gözetimli veri sınıflandırma problemlerinin",
+   "Görev"
+  ],
+  [
+   "UCI veri kümesi",
+   "Malzeme"
+  ],
+  [
+   "WEKA",
+   "Malzeme"
+  ],
+  [
+   "veri madenciliğinde",
+   "Süreç"
+  ],
+  [
+   "makine öğrenme",
+   "Süreç"
+  ],
+  [
+   "kolektif biryöntem",
+   "Süreç"
+  ],
+  [
+   "10 katlı çapraz geçerlilikölçütü",
+   "Süreç"
+  ]
+ ],
+ "476045": [
+  [
+   "çimento bulamacı emdirilmiş lifli beton",
+   "Malzeme"
+  ],
+  [
+   "SIFCON",
+   "Malzeme"
+  ],
+  [
+   "Yüksek dayanımlı betonlardanen",
+   "Malzeme"
+  ],
+  [
+   "rijit kaplama",
+   "Malzeme"
+  ],
+  [
+   "silis dumanı",
+   "Malzeme"
+  ],
+  [
+   "beton kaplamaların",
+   "Malzeme"
+  ],
+  [
+   "lif",
+   "Malzeme"
+  ],
+  [
+   "L16ortogonal dizi tekniği",
+   "Süreç"
+  ],
+  [
+   "Taguchiyöntemi",
+   "Süreç"
+  ],
+  [
+   "varyans analizi",
+   "Süreç"
+  ],
+  [
+   "ANOVA",
+   "Süreç"
+  ]
+ ],
+ "377348": [
+  [
+   "grafentabakaların",
+   "Malzeme"
+  ],
+  [
+   "Grafen tabakalardikdörtgen",
+   "Malzeme"
+  ],
+  [
+   "membran",
+   "Malzeme"
+  ],
+  [
+   "Membranlar",
+   "Malzeme"
+  ],
+  [
+   "serbest titreşim analizleri",
+   "Süreç"
+  ],
+  [
+   "ayrık tekil konvolüsyonyöntemi",
+   "Süreç"
+  ],
+  [
+   "analitik yöntem",
+   "Süreç"
+  ],
+  [
+   "plakmodeli",
+   "Süreç"
+  ],
+  [
+   "membran modelinin",
+   "Süreç"
+  ]
+ ],
+ "437376": [
+  [
+   "iri taneli zeminlerde",
+   "Malzeme"
+  ],
+  [
+   "iri taneli zeminin",
+   "Malzeme"
+  ],
+  [
+   "iri tanelizemin",
+   "Malzeme"
+  ],
+  [
+   "iri taneli zemin",
+   "Malzeme"
+  ],
+  [
+   "atıkmalzemeler",
+   "Malzeme"
+  ],
+  [
+   "atık lastik parçalarıyla",
+   "Malzeme"
+  ],
+  [
+   "atık lastik",
+   "Malzeme"
+  ],
+  [
+   "AL",
+   "Malzeme"
+  ],
+  [
+   "TZ",
+   "Malzeme"
+  ],
+  [
+   "donma-çözülme",
+   "Süreç"
+  ],
+  [
+   "donma-çözülme deneyine",
+   "Süreç"
+  ],
+  [
+   "standart proktor enerjisi",
+   "Süreç"
+  ]
+ ],
+ "1841978": [
+  [
+   "yüksek fırın cüruflu",
+   "Malzeme"
+  ],
+  [
+   "YFC",
+   "Malzeme"
+  ],
+  [
+   "hibrit harçların",
+   "Malzeme"
+  ],
+  [
+   "hibrit çimento harç",
+   "Malzeme"
+  ],
+  [
+   "HAAC",
+   "Malzeme"
+  ],
+  [
+   "Portland çimentosu",
+   "Malzeme"
+  ],
+  [
+   "PÇ",
+   "Malzeme"
+  ],
+  [
+   "sodyum metasilikat",
+   "Malzeme"
+  ],
+  [
+   "Na2SiO3",
+   "Malzeme"
+  ],
+  [
+   "standart kum",
+   "Malzeme"
+  ],
+  [
+   "distile su",
+   "Malzeme"
+  ],
+  [
+   "süperakışkanlaştırıcı",
+   "Malzeme"
+  ],
+  [
+   "Optimal (Kombine) Tasarım",
+   "Süreç"
+  ],
+  [
+   "arzu edilebilirlik fonksiyonu",
+   "Süreç"
+  ],
+  [
+   "alkali ile aktive edilmiş",
+   "Süreç"
+  ],
+  [
+   "çoklu optimizasyonu",
+   "Görev"
+  ]
+ ]
+}
