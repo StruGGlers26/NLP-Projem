@@ -473,7 +473,7 @@ async function loadResults() {
   if (data.keywords) {
     const k = data.keywords, res = k.results;
     const best = Object.entries(res).sort((a, b) => b[1]["F1@5"] - a[1]["F1@5"])[0][0];
-    $("#kwInfo").textContent = `${k.n_test} test makalesi · yazar anahtar kelimeleriyle`;
+    $("#kwInfo").textContent = `yöntem karşılaştırması: ${k.n_test} fen test makalesi · yazar anahtar kelimeleriyle`;
     const kp = (r, m) => (r[m] !== undefined ? r[m].toFixed(3) : "–");
     let h = `<p><b>Uygulamanın güncel hâli</b> (bütün alanlarla eğitim), özet testi F1@5 / F1@10: fen 2.036 makale <b>0,299 / 0,251</b> ·
       diğer alanlar 13.728 makale <b>0,371 / 0,302</b>. Aşağıdaki yöntem karşılaştırması yalnız fen makaleleriyle kurulan ilk sürümle yapıldı.</p>
@@ -505,7 +505,7 @@ async function loadResults() {
   if (data.terms) {
     const res = data.terms.test, st = data.terms.settings || {};
     const first = Object.values(res)[0];
-    $("#termInfo").textContent = `${st.test_docs || "?"} özet · ${first.boundary.gold} terim · elle etiketli`;
+    $("#termInfo").textContent = `${st.test_docs || "?"} özet · ${first.boundary.gold} terim · altın etiketler taslak (Claude ile ön-etiketlendi)`;
     let h = `<table><tr><th>Yöntem</th><th>Sınır F1</th><th>Tür F1</th><th>Kısmi örtüşme</th>${TYPES.map((t) => `<th>${t}</th>`).join("")}</tr>`;
     for (const [name, r] of Object.entries(res)) {
       h += `<tr><td>${esc(name)}</td><td>${bar(r.boundary.F1, 150)}</td><td>${bar(r.strict.F1, 150)}</td><td>${r.overlap.F1.toFixed(3)}</td>

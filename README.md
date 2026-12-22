@@ -31,6 +31,40 @@ Arayüz birkaç saniyede açılır; yalnız "Ek öneriler" için gereken gömme 
 tekrarlamak için `python veri_indir.py` ile indirilir (bkz. [Çalıştırma](#çalıştırma)). Değerlendirmede kullanılan makale
 PDF'leri yayıncılarına ait olduğundan depoya konmadı; listeleri [data/pdf_listesi.md](data/pdf_listesi.md).
 
+## Ekran görüntüleri
+
+Tüm görüntüler [docs/ekran](docs/ekran) klasöründedir. Örnekler test dergilerinden; hiçbiri eğitimde kullanılmadı.
+
+**1. Başlık + özet modu.** Fen makalesi özetinden önem sırasıyla 10 öneri, türleri ve yazarın kendi anahtar kelimeleriyle
+karşılaştırma: yazarın 5 kelimesinden özette geçen 3'ü de bulundu, diğer 2'si özette hiç geçmiyor.
+![Başlık + özet modu](docs/ekran/01_ozet_anahtar_kelimeler.png)
+
+**2. "neden?" açıklaması.** Bir önerinin gerekçesi; "en etkili" işareti sıralayıcı modelin puanından hesaplanır.
+![Neden bu kelime](docs/ekran/02_neden_bu_kelime.png)
+
+**3. Önerilerin metindeki yerleri.** Aynı kelimenin farklı çekimleri (ısı transferi / ısı transferini) tek öneri sayılır.
+![Metinde işaretleme](docs/ekran/03_metinde_isaretleme.png)
+
+**4. Terim işaretleme (Süreç / Görev / Malzeme).** Hibrit modelin çıktısı ve taslak altın etiketler. Bu örnek 20 altın
+özetin ortancasıdır (tür F1 0,273; 20 özetin ortalaması 0,242): model malzemeleri büyük ölçüde buluyor, yöntem adlarının
+çoğunu kaçırıyor.
+![Terim işaretleme](docs/ekran/04_terim_isaretleme_fen.png)
+
+**5. Fen dışı bir metin.** Sağlık ekonomisi özeti: alan tanınır, Süreç / Görev / Malzeme türleri gösterilmez, terimler tek
+renkle işaretlenir.
+![Fen dışı metin](docs/ekran/05_fen_disi_metin.png)
+
+**6. Tam makale (PDF) modu.** 27 sayfalık bir makale: bulunan bölümler, ayıklanan kısımlar (İngilizce özet, kaynakça…),
+her önerinin geçtiği bölümler. PDF'teki yazar kelimelerinin üçü de ilk 4 öneride.
+![Tam makale modu](docs/ekran/06_tam_makale_pdf.png)
+
+**7. Test sonuçları sekmesi.** Yöntem karşılaştırması ve terim işaretleme sonuçları.
+![Test sonuçları](docs/ekran/07_test_sonuclari.png)
+
+**8. Telefon görünümü.**
+
+<img src="docs/ekran/08_telefon.png" alt="Telefon görünümü" width="300">
+
 ---
 
 # Bölüm A — Anahtar kelime çıkarma
